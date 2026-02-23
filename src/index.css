@@ -1,13 +1,129 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.editor-input {
+  @apply bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm outline-none transition-all;
+  color: #ffffff !important;
+  /* Forces text to be white */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+
+.editor-input::placeholder {
+  color: #64748b !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+/* Update in src/index.css */
+.resume-paper {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure headings are extra bold for that modern look */
+.resume-paper h1 {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.resume-paper h3 {
+  letter-spacing: -0.025em;
+}
+
+/* src/index.css */
+
+/* Target all inputs and textareas in the editor */
+input,
+textarea,
+.editor-input {
+  background-color: #0f172a !important;
+  /* Deep Slate Blue */
+  color: #ffffff !important;
+  /* Pure White Text */
+  border: 1px solid #334155 !important;
+  /* Subtle Border */
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  width: 100%;
+}
+
+/* Make sure the text is visible when the user clicks/focuses */
+input:focus,
+textarea:focus {
+  border-color: #3b82f6 !important;
+  /* Blue glow on focus */
+  ring: 2px #3b82f6;
+}
+
+/* Placeholder styling so you can see the labels when empty */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  /* Light gray for hints */
+  opacity: 1;
+}
+
+/* Special fix for autofill (when browser suggests names/emails) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: white !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+
+  /* 1. Hide the Sidebar Editor, Toasts, and Buttons */
+  .w-\[45\%\],
+  button,
+  label,
+  .fixed,
+  .bg-slate-800 {
+    display: none !important;
+  }
+
+  /* 2. Reset the layout for the Preview area */
+  .flex-1,
+  .bg-slate-900,
+  body {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* 3. Force the Resume Paper to be 1:1 scale and fill the A4 */
+  .resume-paper {
+    transform: none !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 auto !important;
+    border: none !important;
+  }
+
+  /* 4. Ensure background colors (like the sidebar) show up in PDF */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
